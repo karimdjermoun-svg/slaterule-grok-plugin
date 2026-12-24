@@ -1,24 +1,7 @@
 {
   "mcpServers": {
-    "verisbom": {
-      "command": "npx",
-      "args": ["-y", "verisbom-mcp"]
-    },
-    "dmarcpulse": {
-      "command": "npx",
-      "args": ["-y", "dmarcpulse-mcp"]
-    },
-    "eaapulse": {
-      "command": "npx",
-      "args": ["-y", "eaapulse-mcp"]
-    },
-    "scriptvouch": {
-      "command": "npx",
-      "args": ["-y", "scriptvouch-mcp"]
-    },
-    "signetroom": {
-      "command": "npx",
-      "args": ["-y", "signetroom-mcp"]
+    "slaterule": {
+      "url": "https://slaterule.com/mcp"
     }
   }
 }

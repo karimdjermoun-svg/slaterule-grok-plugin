@@ -2,17 +2,19 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Pre-deploy compliance and web-trust checks inside your agent. This plugin bundles five MIT-licensed, zero-dependency stdio MCP servers plus one skill that tells the agent which tool to call.
+Pre-deploy compliance and web-trust checks inside your agent. This plugin connects to one hosted, keyless remote MCP server, `https://slaterule.com/mcp` (Streamable HTTP, protocol `2025-06-18`), and bundles one skill that tells the agent which tool to call. Nothing is installed or started locally: no `npx`, no Node.js.
 
-| MCP server | npm package | What it checks | Tools |
+| Tool | What it checks | Input | Powered by |
 |:--|:--|:--|:--|
-| `verisbom` | [`verisbom-mcp`](https://github.com/karimdjermoun-svg/verisbom-mcp) | EU Cyber Resilience Act (CRA) SBOM readiness, OpenVEX, Annex VII checklist | `check_repo_cra_readiness`, `generate_openvex_statement`, `get_cra_annex_vii_checklist` |
-| `dmarcpulse` | [`dmarcpulse-mcp`](https://github.com/karimdjermoun-svg/dmarcpulse-mcp) | DMARC, SPF 10-lookup limit, DKIM; DMARC record drafts | `check_domain_dmarc`, `check_spf_lookups`, `generate_dmarc_record` |
-| `eaapulse` | [`eaapulse-mcp`](https://github.com/karimdjermoun-svg/eaapulse-mcp) | WCAG 2.2 AA and EU European Accessibility Act pre-audits | `check_url_wcag`, `check_eaa_readiness`, `generate_eaa_statement_outline` |
-| `scriptvouch` | [`scriptvouch-mcp`](https://github.com/karimdjermoun-svg/scriptvouch-mcp) | PCI DSS 4.0.1 Req. 6.4.3 / 11.6.1 script inventory, CSP, SRI | `check_pci_scripts`, `generate_csp_report_only`, `get_sri_guidance` |
-| `signetroom` | [`signetroom-mcp`](https://github.com/karimdjermoun-svg/signetroom-mcp) | Trust Center posture, security.txt, subprocessor RSS | `check_trust_posture`, `generate_subprocessor_rss`, `get_trust_center_checklist` |
+| `suite_check_domain` | Combined SlateRule suite check: composite score and grade across the six instruments below | `domain` | SlateRule hub |
+| `check_dmarc_spf` | DMARC, SPF, DKIM, BIMI and MX email authentication posture | `domain` | DMARCPulse |
+| `check_eaa_accessibility` | EU European Accessibility Act and WCAG 2.2 AA technical pre-audit | `url` | EAAPulse |
+| `check_pci_scripts` | PCI DSS 4.0.1 Req. 6.4.3 / 11.6.1 script integrity and CSP headers on a payment or checkout page | `url` | ScriptVouch |
+| `check_trust_room` | External buyer trust posture: TLS, security headers, security.txt, Trust Center readiness | `domain` | SignetRoom |
+| `check_cra_sbom` | EU Cyber Resilience Act SBOM and CISA KEV readiness for a public GitHub repository | `repo` (`owner/repo`) or `sample` | VeriSBOM |
+| `check_security_grade` | Deterministic external exposure and breach-readiness grade (0–950) | `domain` | BreachRate |
 
-No account, sign-up, or API key is required. Requires Node.js 18 or newer (for `npx`).
+No account, sign-up, or API key is required. All tools are read-only public checks.
 
 ## Install
 
@@ -25,49 +27,74 @@ mkdir -p ~/.cursor/plugins/local
 git clone https://github.com/karimdjermoun-svg/slaterule-grok-plugin.git ~/.cursor/plugins/local/slaterule
 ```
 
-Then restart the app or run **Developer: Reload Window**, open **Customize**, and confirm the five MCP servers and the `slaterule-compliance-checks` skill are listed. (The Grok Build Terminal UI loads local plugins from `.grok/plugins/` or `~/.grok/plugins/` instead.)
+Then restart the app or run **Developer: Reload Window**, open **Customize**, and confirm the `slaterule` remote MCP server and the `slaterule-compliance-checks` skill are listed. (The Grok Build Terminal UI loads local plugins from `.grok/plugins/` or `~/.grok/plugins/` instead.)
 
-### Manual MCP config (any MCP client)
+### Manual MCP config (any MCP client that supports remote Streamable HTTP)
 
 ```json
 {
   "mcpServers": {
-    "verisbom":   { "command": "npx", "args": ["-y", "verisbom-mcp"] },
-    "dmarcpulse": { "command": "npx", "args": ["-y", "dmarcpulse-mcp"] },
-    "eaapulse":   { "command": "npx", "args": ["-y", "eaapulse-mcp"] },
-    "scriptvouch":{ "command": "npx", "args": ["-y", "scriptvouch-mcp"] },
-    "signetroom": { "command": "npx", "args": ["-y", "signetroom-mcp"] }
+    "slaterule": { "url": "https://slaterule.com/mcp" }
   }
 }
+```
+
+### Command-line check
+
+```sh
+curl -s https://slaterule.com/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
 ## Try it
 
 Ask the agent, for example:
 
+- "Run the SlateRule suite check for example.com."
 - "Check DMARC, SPF and DKIM for example.com."
 - "Run a WCAG 2.2 AA / EAA pre-audit on https://example.com."
 - "Check the payment page scripts on https://example.com against PCI DSS 6.4.3."
 - "Is github.com/owner/repo ready for EU CRA SBOM requirements?"
 - "Check the Trust Center posture and security.txt for example.com."
+- "What is the BreachRate security grade for example.com?"
 
 Only check domains, URLs, and repositories you own or are authorized to assess. Results are automated technical pre-checks, not legal advice or certification.
+
+## Standalone options
+
+If you prefer a local stdio server, or want one product on its own, these MIT packages run through `npx` (Node.js 18+):
+
+| Product | npm package | Source |
+|:--|:--|:--|
+| VeriSBOM | `npx -y verisbom-mcp` | [karimdjermoun-svg/verisbom-mcp](https://github.com/karimdjermoun-svg/verisbom-mcp) |
+| DMARCPulse | `npx -y dmarcpulse-mcp` | [karimdjermoun-svg/dmarcpulse-mcp](https://github.com/karimdjermoun-svg/dmarcpulse-mcp) |
+| EAAPulse | `npx -y eaapulse-mcp` | [karimdjermoun-svg/eaapulse-mcp](https://github.com/karimdjermoun-svg/eaapulse-mcp) |
+| ScriptVouch | `npx -y scriptvouch-mcp` | [karimdjermoun-svg/scriptvouch-mcp](https://github.com/karimdjermoun-svg/scriptvouch-mcp) |
+| SignetRoom | `npx -y signetroom-mcp` | [karimdjermoun-svg/signetroom-mcp](https://github.com/karimdjermoun-svg/signetroom-mcp) |
+
+Each product also hosts its own keyless remote Streamable HTTP endpoint:
+
+| Product | Remote MCP URL |
+|:--|:--|
+| DMARCPulse | `https://getdmarcpulse.com/mcp` |
+| EAAPulse | `https://eaapulse.com/mcp` |
+| ScriptVouch | `https://scriptvouch.com/mcp` |
+| SignetRoom | `https://signetroom.com/mcp` |
+| VeriSBOM | `https://verisbom.com/mcp` |
+| BreachRate | `https://breachrate.com/mcp` |
 
 ## Layout
 
 ```text
 .
 ├── .cursor-plugin/plugin.json          # plugin manifest
-├── mcp.json                            # five stdio MCP servers (npx -y <package>)
+├── mcp.json                            # one remote MCP server: https://slaterule.com/mcp
 ├── skills/slaterule-compliance-checks/ # SKILL.md: which tool to use, how to report
 ├── assets/logo.svg, assets/logo.png    # 512x512 logo on a solid dark plate
 ├── PRIVACY.md  TERMS.md  SECURITY.md
 └── LICENSE                             # MIT
 ```
-
-## Coming later: BreachRate and the SlateRule suite check
-
-BreachRate and the combined SlateRule suite check are not part of this plugin yet. They will be added as a hosted Streamable HTTP server (`{ "type": "http", "url": "https://slaterule.com/mcp" }`) once that endpoint is deployed and returns a working MCP response. It is not listed in `mcp.json` today because `https://slaterule.com/mcp` is not live yet.
 
 ## Privacy, terms, security
 

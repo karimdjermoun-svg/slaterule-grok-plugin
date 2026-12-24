@@ -1,8 +1,8 @@
 {
   "name": "slaterule",
   "displayName": "SlateRule Compliance Checks",
-  "version": "1.0.0",
-  "description": "Pre-deploy compliance and web-trust checks for Grok Bot, Grok Build and Cursor: EU CRA SBOM readiness, DMARC/SPF/DKIM email authentication, EU EAA and WCAG 2.2 AA accessibility, PCI DSS 4.0.1 script integrity, and Trust Center posture. Five MIT MCP servers, no account or API key required.",
+  "version": "1.1.0",
+  "description": "Pre-deploy compliance and web-trust checks for Grok Bot, Grok Build and Cursor through one hosted, keyless remote MCP server (https://slaterule.com/mcp, Streamable HTTP): a combined SlateRule suite check for a domain, DMARC/SPF/DKIM email authentication, EU EAA and WCAG 2.2 AA accessibility, PCI DSS 4.0.1 script integrity, Trust Center posture, EU CRA SBOM readiness, and the BreachRate external security grade. Seven tools, zero install, no account or API key required.",
   "author": {
     "name": "SlateRule",
     "email": "karim@247midlar.is"
@@ -22,6 +22,7 @@
     "eaa",
     "pci-dss",
     "trust-center",
+    "remote-mcp",
     "mcp"
   ],
   "category": "integrations",

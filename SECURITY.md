@@ -7,10 +7,11 @@ Please do not open a public issue for a security problem. Email **karim@247midla
 ## Scope
 
 - This repository: the plugin manifest, `mcp.json`, the bundled skill, and docs.
-- The MCP servers it starts: [verisbom-mcp](https://github.com/karimdjermoun-svg/verisbom-mcp), [dmarcpulse-mcp](https://github.com/karimdjermoun-svg/dmarcpulse-mcp), [eaapulse-mcp](https://github.com/karimdjermoun-svg/eaapulse-mcp), [scriptvouch-mcp](https://github.com/karimdjermoun-svg/scriptvouch-mcp), [signetroom-mcp](https://github.com/karimdjermoun-svg/signetroom-mcp).
+- The remote MCP server it connects to: `https://slaterule.com/mcp`, operated by SlateRule.
+- The optional standalone MCP servers: [verisbom-mcp](https://github.com/karimdjermoun-svg/verisbom-mcp), [dmarcpulse-mcp](https://github.com/karimdjermoun-svg/dmarcpulse-mcp), [eaapulse-mcp](https://github.com/karimdjermoun-svg/eaapulse-mcp), [scriptvouch-mcp](https://github.com/karimdjermoun-svg/scriptvouch-mcp), [signetroom-mcp](https://github.com/karimdjermoun-svg/signetroom-mcp).
 
 ## Design notes
 
-- The plugin declares no variables and stores no secrets or tokens.
-- The MCP servers have zero runtime dependencies and make only read-only HTTPS GET requests to public, keyless SlateRule APIs for the target passed to a tool.
-- `npx -y <package>` runs the latest published version of each package from npm.
+- The plugin declares no variables and stores no secrets or tokens. The remote server is keyless.
+- The remote server is stateless and exposes only read-only public compliance and security checks over HTTPS (Streamable HTTP). `GET` and `DELETE` on `/mcp` return `405`.
+- Nothing from this plugin runs locally.
