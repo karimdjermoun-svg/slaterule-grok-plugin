@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">SlateRule</title>
+  <rect width="512" height="512" fill="#0B0D12"/>
+  <g fill="#F8F9FB" transform="translate(64 64) scale(24)">
+    <path d="M5 3 H14 V5 L13 6 H9 L8 7 H2 V6 Z"/>
+    <path d="M11 13 H2 V11 L3 10 H7 L8 9 H14 V10 Z"/>
+  </g>
+</svg>
