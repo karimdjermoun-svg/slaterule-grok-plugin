@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a security problem. Email **karim@247midlar.is** with "SlateRule plugin security" in the subject, a description, and steps to reproduce. We aim to acknowledge reports within 3 business days.
+Please do not open a public issue for a security problem. Email **security@slaterule.com** with "SlateRule plugin security" in the subject, a description, and steps to reproduce. We aim to acknowledge reports within 3 business days.
 
 ## Scope
 
