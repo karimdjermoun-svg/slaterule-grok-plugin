@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.karimdjermoun-svg/slaterule-mcp",
+  "title": "SlateRule Compliance Checks",
+  "description": "Keyless remote MCP server: 7 read-only compliance and web-trust checks for any domain or repo.",
+  "version": "1.0.0",
+  "websiteUrl": "https://slaterule.com",
+  "repository": {
+    "url": "https://github.com/karimdjermoun-svg/slaterule-grok-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://slaterule.com/mcp"
+    }
+  ]
+}
