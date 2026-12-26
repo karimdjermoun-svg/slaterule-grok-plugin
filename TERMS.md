@@ -1,6 +1,6 @@
 # Terms
 
-This plugin and its configuration files are released under the [MIT License](LICENSE). The optional standalone MCP server packages listed in the README (`verisbom-mcp`, `dmarcpulse-mcp`, `eaapulse-mcp`, `scriptvouch-mcp`, `signetroom-mcp`) are also MIT-licensed.
+This plugin and its configuration files are released under the [MIT License](LICENSE).
 
 Use of the SlateRule remote MCP server, web services, and public APIs is governed by the [SlateRule terms](https://slaterule.com/terms).
 

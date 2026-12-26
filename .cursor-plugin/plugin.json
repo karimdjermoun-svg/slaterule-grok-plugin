@@ -1,32 +1,38 @@
 {
   "name": "slaterule",
-  "displayName": "SlateRule Compliance Checks",
-  "version": "1.1.0",
-  "description": "Pre-deploy compliance and web-trust checks for Grok Bot, Grok Build and Cursor through one hosted, keyless remote MCP server (https://slaterule.com/mcp, Streamable HTTP): a combined SlateRule suite check for a domain, DMARC/SPF/DKIM email authentication, EU EAA and WCAG 2.2 AA accessibility, PCI DSS 4.0.1 script integrity, Trust Center posture, EU CRA SBOM readiness, and the BreachRate external security grade. Seven tools, zero install, no account or API key required.",
+  "displayName": "SlateRule",
+  "version": "1.2.0",
+  "description": "One keyless SlateRule connector for Grok Bot, Grok Build and Cursor through a single hosted remote MCP server (https://slaterule.com/mcp, Streamable HTTP) covering all 8 SlateRule instruments: the combined SlateRule suite check, DMARCPulse email authentication, EAAPulse EU EAA and WCAG 2.2 AA accessibility, ScriptVouch PCI DSS 4.0.1 script integrity, SignetRoom trust posture, VeriSBOM EU CRA SBOM readiness, BreachRate security grade, URLTruth link and phishing safety, and Proofwyn web trust and authenticity grading. Nine read-only tools, zero install, no account or API key required.",
   "author": {
     "name": "SlateRule",
-    "email": "karim@247midlar.is"
+    "email": "ops@slaterule.com"
   },
   "homepage": "https://slaterule.com",
-  "repository": "https://github.com/karimdjermoun-svg/slaterule-grok-plugin",
+  "repository": "https://slaterule.com",
   "license": "MIT",
   "keywords": [
+    "accessibility",
     "compliance",
-    "security",
-    "sbom",
     "cra",
     "dmarc",
-    "email-authentication",
-    "accessibility",
-    "wcag",
     "eaa",
+    "email-authentication",
+    "link-checker",
+    "mcp",
     "pci-dss",
-    "trust-center",
+    "phishing",
+    "proofwyn",
     "remote-mcp",
-    "mcp"
+    "sbom",
+    "security",
+    "trust-center",
+    "url-safety",
+    "urltruth",
+    "wcag",
+    "web-trust"
   ],
   "category": "integrations",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }

@@ -8,7 +8,7 @@ Please do not open a public issue for a security problem. Email **security@slate
 
 - This repository: the plugin manifest, `mcp.json`, the bundled skill, and docs.
 - The remote MCP server it connects to: `https://slaterule.com/mcp`, operated by SlateRule.
-- The optional standalone MCP servers: [verisbom-mcp](https://github.com/karimdjermoun-svg/verisbom-mcp), [dmarcpulse-mcp](https://github.com/karimdjermoun-svg/dmarcpulse-mcp), [eaapulse-mcp](https://github.com/karimdjermoun-svg/eaapulse-mcp), [scriptvouch-mcp](https://github.com/karimdjermoun-svg/scriptvouch-mcp), [signetroom-mcp](https://github.com/karimdjermoun-svg/signetroom-mcp).
+- The server manifest: `https://slaterule.com/.well-known/mcp/server.json`.
 
 ## Design notes
 
